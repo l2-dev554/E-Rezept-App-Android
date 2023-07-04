@@ -21,6 +21,14 @@ package de.gematik.ti.erp.app
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 
+@Requirement(
+    "A_19179",
+    "A_21323",
+    "GS-A_4368",
+    "GS-A_4367",
+    sourceSpecification = "gemSpec_eRp_FdV",
+    rationale = "Entropy is ensured by using SecureRandom for generation."
+)
 fun generateRandomAES256Key(): SecretKey =
     KeyGenerator.getInstance("AES").apply {
         init(256, secureRandomInstance())
